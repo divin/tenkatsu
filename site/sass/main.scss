@@ -145,11 +145,29 @@ h1 {
 
 select {
   font: inherit;
-  padding: 0.35rem 0.5rem;
+  // Extra right padding leaves room for the custom chevron below.
+  padding: 0.35rem 2rem 0.35rem 0.5rem;
   border: 1px solid var(--border);
   border-radius: 6px;
-  background: var(--bg);
   color: var(--ink);
+
+  // Drop the native arrow (the browser pins it flush against the right
+  // edge, ignoring padding) and draw a chevron with a fixed inset instead.
+  // The chevron is an SVG data URI because background images cannot use
+  // CSS variables, so each theme gets its own stroke color matching
+  // that theme's --muted token.
+  appearance: none;
+  background: var(--bg)
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%236f6a63' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")
+    no-repeat right 0.65rem center;
+}
+
+html[data-theme="dusk"] select {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%23a29890' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+}
+
+html[data-theme="coal"] select {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%239c9593' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
 }
 
 textarea {
