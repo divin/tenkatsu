@@ -219,6 +219,7 @@ button:disabled {
 
 .corrected-text mark {
   background: var(--mark);
+  color: inherit; // browsers force black on <mark>; keep the normal ink color
   padding: 0 1px;
   border-radius: 3px;
 }
