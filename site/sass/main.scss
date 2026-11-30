@@ -8,6 +8,41 @@
 :root {
     // Alias for tenkatsu historical panel token.
     --panel: var(--surface);
+
+    // Mark highlight for changed text. Paper keeps the original warm yellow;
+    // the dark themes derive a quieter wash from the ember accent (the
+    // definition was lost when style.css became Sass — this restores it).
+    --mark: #f5e0a8;
+
+    // Category badge colors, per theme: paper keeps the original pastels.
+    --badge-register-bg: #e8e2f2;
+    --badge-register-text: #5d4a8a;
+    --badge-grammar-bg: #dde8f2;
+    --badge-grammar-text: #2d5a8a;
+    --badge-spelling-bg: #f2e2dd;
+    --badge-spelling-text: #8a3d2d;
+    --badge-punctuation-bg: #e2f0e8;
+    --badge-punctuation-text: #2d6a45;
+    --badge-style-bg: #f2ecdd;
+    --badge-style-text: #7a6a2d;
+}
+
+// Dark themes: derive badge and mark colors from the theme's own surface,
+// ink, and accent so nothing stays paper-pastel on dusk or coal.
+html[data-theme="dusk"],
+html[data-theme="coal"] {
+    --mark: color-mix(in srgb, var(--accent) 22%, var(--surface));
+
+    --badge-register-bg: color-mix(in srgb, #5d4a8a 16%, var(--surface));
+    --badge-register-text: color-mix(in srgb, #5d4a8a 65%, var(--ink));
+    --badge-grammar-bg: color-mix(in srgb, #2d5a8a 16%, var(--surface));
+    --badge-grammar-text: color-mix(in srgb, #2d5a8a 65%, var(--ink));
+    --badge-spelling-bg: color-mix(in srgb, #8a3d2d 16%, var(--surface));
+    --badge-spelling-text: color-mix(in srgb, #8a3d2d 65%, var(--ink));
+    --badge-punctuation-bg: color-mix(in srgb, #2d6a45 16%, var(--surface));
+    --badge-punctuation-text: color-mix(in srgb, #2d6a45 65%, var(--ink));
+    --badge-style-bg: color-mix(in srgb, #7a6a2d 16%, var(--surface));
+    --badge-style-text: color-mix(in srgb, #7a6a2d 65%, var(--ink));
 }
 
 
@@ -241,11 +276,14 @@ button:disabled {
   color: var(--accent);
 }
 
-.badge.register { background: #e8e2f2; color: #5d4a8a; }
-.badge.grammar { background: #dde8f2; color: #2d5a8a; }
-.badge.spelling { background: #f2e2dd; color: #8a3d2d; }
-.badge.punctuation { background: #e2f0e8; color: #2d6a45; }
-.badge.style { background: #f2ecdd; color: #7a6a2d; }
+// Category badge hues. Background and text are mixed over the theme's
+// surface and ink, so the chips follow the active theme instead of staying
+// paper-pastel on dark themes.
+.badge.register { background: var(--badge-register-bg); color: var(--badge-register-text); }
+.badge.grammar { background: var(--badge-grammar-bg); color: var(--badge-grammar-text); }
+.badge.spelling { background: var(--badge-spelling-bg); color: var(--badge-spelling-text); }
+.badge.punctuation { background: var(--badge-punctuation-bg); color: var(--badge-punctuation-text); }
+.badge.style { background: var(--badge-style-bg); color: var(--badge-style-text); }
 
 .explanation {
   color: var(--muted);
