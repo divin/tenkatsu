@@ -219,6 +219,9 @@ button:disabled {
   border: 1px solid var(--border);
   border-radius: 4px;
   padding: 0 0.3rem;
+  // The original (wrong) text stays muted; only the corrected text
+  // (.correction-snippet.changed) carries the ember accent.
+  color: var(--muted);
 }
 
 .correction-snippet.changed {
