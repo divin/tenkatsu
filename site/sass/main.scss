@@ -27,6 +27,23 @@ header {
   padding: 1.2rem 2rem 0.6rem;
 }
 
+// Theme switcher (kohaku theme-switch.js).
+.header-row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-4);
+}
+
+.theme-field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  flex-shrink: 0;
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
 h1 {
   margin: 0;
   font-size: 1.7rem;

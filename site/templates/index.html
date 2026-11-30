@@ -4,12 +4,32 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{{ config.title }} — multilanguage proofreading</title>
+  <script>
+    // Pre-paint theme restore: apply the stored kohaku theme before the
+    // stylesheet renders so a reload never flashes the default.
+    try {
+      const stored = localStorage.getItem("kohaku-theme");
+      if (stored) document.documentElement.dataset.theme = stored;
+    } catch {}
+  </script>
   <link rel="stylesheet" href="/main.css">
 </head>
 <body>
   <header>
-    <h1>Tenkatsu <span class="kanji">添削</span></h1>
-    <p class="tagline">Multilanguage proofreading with explanations — powered by your own local LLM.</p>
+    <div class="header-row">
+      <div>
+        <h1>Tenkatsu <span class="kanji">添削</span></h1>
+        <p class="tagline">Multilanguage proofreading with explanations — powered by your own local LLM.</p>
+      </div>
+      <label class="theme-field">
+        Theme
+        <select data-set-theme aria-label="Theme">
+          <option value="paper">Paper</option>
+          <option value="dusk">Dusk</option>
+          <option value="coal">Coal</option>
+        </select>
+      </label>
+    </div>
   </header>
 
   <main class="panes">
@@ -62,6 +82,7 @@
     <p>Stateless and LAN-only: your text goes to your configured LLM and nowhere else.</p>
   </footer>
 
+  <script src="/js/theme-switch.js"></script>
   <script src="/js/app.js"></script>
 </body>
 </html>
