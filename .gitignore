@@ -7,3 +7,4 @@ site/public/
 *.egg-info/
 .pytest_cache/
 .ruff_cache/
+PLAN.md
