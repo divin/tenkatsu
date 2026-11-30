@@ -34,15 +34,18 @@ html[data-theme="coal"] {
     --mark: color-mix(in srgb, var(--accent) 22%, var(--surface));
 
     --badge-register-bg: color-mix(in srgb, #5d4a8a 16%, var(--surface));
-    --badge-register-text: color-mix(in srgb, #5d4a8a 65%, var(--ink));
     --badge-grammar-bg: color-mix(in srgb, #2d5a8a 16%, var(--surface));
-    --badge-grammar-text: color-mix(in srgb, #2d5a8a 65%, var(--ink));
     --badge-spelling-bg: color-mix(in srgb, #8a3d2d 16%, var(--surface));
-    --badge-spelling-text: color-mix(in srgb, #8a3d2d 65%, var(--ink));
     --badge-punctuation-bg: color-mix(in srgb, #2d6a45 16%, var(--surface));
-    --badge-punctuation-text: color-mix(in srgb, #2d6a45 65%, var(--ink));
     --badge-style-bg: color-mix(in srgb, #7a6a2d 16%, var(--surface));
-    --badge-style-text: color-mix(in srgb, #7a6a2d 65%, var(--ink));
+
+    // Label color stays the normal ink on dark themes — the tinted
+    // background alone carries the category hue.
+    --badge-register-text: var(--ink);
+    --badge-grammar-text: var(--ink);
+    --badge-spelling-text: var(--ink);
+    --badge-punctuation-text: var(--ink);
+    --badge-style-text: var(--ink);
 }
 
 
