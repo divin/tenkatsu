@@ -1,0 +1,257 @@
+// Tenkatsu styles on the kohaku design system (vendored submodule).
+// Kohaku supplies the themes (tenkatsu defaults to paper via
+// html[data-theme="paper"] in the template) and the shared non-color tokens.
+// Only the token layer is shared; tenkatsu keeps its own base and component styles.
+
+@use "kohaku/sass/tokens";
+
+:root {
+    // Alias for tenkatsu historical panel token.
+    --panel: var(--surface);
+}
+
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: "Georgia", "Hiragino Mincho ProN", "Yu Mincho", serif;
+  background: var(--bg);
+  color: var(--ink);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+header {
+  padding: 1.2rem 2rem 0.6rem;
+}
+
+h1 {
+  margin: 0;
+  font-size: 1.7rem;
+  letter-spacing: 0.02em;
+}
+
+.kanji {
+  color: var(--accent);
+  font-weight: normal;
+}
+
+.tagline {
+  margin: 0.3rem 0 0;
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+.panes {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.2rem;
+  padding: 1rem 2rem 2rem;
+}
+
+@media (max-width: 900px) {
+  .panes { grid-template-columns: 1fr; }
+}
+
+.pane {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 1.1rem 1.3rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+}
+
+.pane h2 {
+  margin: 0;
+  font-size: 1.05rem;
+  color: var(--accent);
+}
+
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.8rem;
+}
+
+.controls label {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  font-size: 0.8rem;
+  color: var(--muted);
+  flex: 1;
+  min-width: 8rem;
+}
+
+select {
+  font: inherit;
+  padding: 0.35rem 0.5rem;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--bg);
+  color: var(--ink);
+}
+
+textarea {
+  font: inherit;
+  flex: 1;
+  min-height: 16rem;
+  resize: vertical;
+  padding: 0.8rem;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--bg);
+  color: var(--ink);
+  line-height: 1.5;
+}
+
+textarea:focus, select:focus {
+  outline: 2px solid var(--accent-soft);
+  border-color: var(--accent);
+}
+
+.input-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+#char-counter {
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+button {
+  font: inherit;
+  padding: 0.5rem 1.2rem;
+  border: none;
+  border-radius: 6px;
+  background: var(--accent);
+  color: var(--accent-contrast);
+  cursor: pointer;
+}
+
+button:disabled {
+  background: var(--border);
+  cursor: default;
+}
+
+#proofread-button[aria-busy="true"] {
+  opacity: 0.6;
+}
+
+.corrected-box {
+  position: relative;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--bg);
+  padding: 0.8rem;
+  min-height: 8rem;
+}
+
+.corrected-text {
+  margin: 0;
+  white-space: pre-wrap;
+  line-height: 1.55;
+  /* Keep clear of the absolutely positioned copy button in the corner. */
+  padding-right: 4.5rem;
+}
+
+.corrected-text mark {
+  background: var(--mark);
+  padding: 0 1px;
+  border-radius: 3px;
+}
+
+#copy-button {
+  position: absolute;
+  top: 0.5rem;
+  right: 0.5rem;
+  font-size: 0.8rem;
+  padding: 0.25rem 0.7rem;
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+#copy-button.copied {
+  background: var(--ok);
+  color: var(--accent-contrast);
+}
+
+.corrections-list {
+  margin: 0;
+  padding-left: 1.4rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.corrections-list li {
+  line-height: 1.5;
+}
+
+.correction-snippet {
+  font-family: "Menlo", "Hiragino Sans", monospace;
+  font-size: 0.88em;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 0 0.3rem;
+}
+
+.correction-snippet.changed {
+  color: var(--accent);
+  text-decoration: underline;
+}
+
+.badge {
+  display: inline-block;
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  border-radius: 4px;
+  padding: 0.1rem 0.45rem;
+  margin-right: 0.4rem;
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.badge.register { background: #e8e2f2; color: #5d4a8a; }
+.badge.grammar { background: #dde8f2; color: #2d5a8a; }
+.badge.spelling { background: #f2e2dd; color: #8a3d2d; }
+.badge.punctuation { background: #e2f0e8; color: #2d6a45; }
+.badge.style { background: #f2ecdd; color: #7a6a2d; }
+
+.explanation {
+  color: var(--muted);
+  font-size: 0.92rem;
+}
+
+.muted {
+  color: var(--muted);
+}
+
+.error {
+  color: var(--error);
+  margin: 0;
+}
+
+.count-badge {
+  background: var(--accent);
+  color: var(--accent-contrast);
+  border-radius: 999px;
+  font-size: 0.75rem;
+  padding: 0.1rem 0.55rem;
+  vertical-align: middle;
+}
+
+footer {
+  padding: 0 2rem 1.2rem;
+  color: var(--muted);
+  font-size: 0.8rem;
+}

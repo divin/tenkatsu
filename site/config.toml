@@ -1,0 +1,13 @@
+# Tenkatsu frontend: one interactive page built by Zola and served by FastAPI.
+base_url = "/"
+title = "Tenkatsu"
+description = "Multilanguage proofreading with explanations, powered by your own local LLM."
+
+compile_sass = true
+minify_html = false
+
+[markdown]
+render_emoji = false
+
+[extra]
+max_input_chars = 2000

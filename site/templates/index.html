@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="paper">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ config.title }} — multilanguage proofreading</title>
+  <link rel="stylesheet" href="/main.css">
+</head>
+<body>
+  <header>
+    <h1>Tenkatsu <span class="kanji">添削</span></h1>
+    <p class="tagline">Multilanguage proofreading with explanations — powered by your own local LLM.</p>
+  </header>
+
+  <main class="panes">
+    <section class="pane" id="input-pane">
+      <h2>Your text</h2>
+      <div class="controls">
+        <label>
+          Language
+          <select id="language" aria-label="Language of the text">
+            <option value="auto" selected>Auto-detect</option>
+          </select>
+        </label>
+        <label>
+          Register
+          <select id="register" aria-label="Speech register">
+            <option value="auto" selected>Keep as written</option>
+            <option value="informal">Informal</option>
+            <option value="neutral">Neutral</option>
+            <option value="formal">Formal (Sie / keigo)</option>
+          </select>
+        </label>
+        <label>
+          Explanations in
+          <select id="explanation-language" aria-label="Explanation language">
+            <option value="auto" selected>Same as text</option>
+          </select>
+        </label>
+      </div>
+      <textarea id="input-text" placeholder="Paste or type the text to proofread…" maxlength="{{ config.extra.max_input_chars }}" autofocus></textarea>
+      <div class="input-footer">
+        <span id="char-counter">0 / {{ config.extra.max_input_chars }}</span>
+        <button id="proofread-button" type="button">Proofread</button>
+      </div>
+      <p id="error-message" class="error" hidden></p>
+    </section>
+
+    <section class="pane" id="result-pane">
+      <h2>Corrected text</h2>
+      <div id="corrected-box" class="corrected-box">
+        <p id="corrected-text" class="corrected-text">The corrected text will appear here.</p>
+        <button id="copy-button" type="button" disabled>Copy</button>
+      </div>
+      <h2>Corrections <span id="correction-count" class="count-badge" hidden></span></h2>
+      <ol id="corrections-list" class="corrections-list"></ol>
+      <p id="no-corrections" class="muted" hidden>No corrections — the text looks good.</p>
+    </section>
+  </main>
+
+  <footer>
+    <p>Stateless and LAN-only: your text goes to your configured LLM and nowhere else.</p>
+  </footer>
+
+  <script src="/js/app.js"></script>
+</body>
+</html>

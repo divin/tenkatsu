@@ -1,0 +1,12 @@
+services:
+  tenkatsu:
+    build: .
+    ports:
+      - "${TENKATSU_PORT:-9030}:8000"
+    environment:
+      LLM_URL: ${LLM_URL:-}
+      LLM_MODEL_NAME: ${LLM_MODEL_NAME:-}
+      TZ: ${TZ:-Europe/Berlin}
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    restart: unless-stopped
