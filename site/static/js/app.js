@@ -152,14 +152,46 @@ async function proofread() {
   }
 }
 
-async function copyCorrectedText() {
-  await navigator.clipboard.writeText(correctedText.textContent);
-  copyButton.textContent = "Copied!";
+/* Copy helper that also works on plain HTTP (LAN), where the async
+   Clipboard API is unavailable outside secure contexts. */
+function copyTextToClipboard(text) {
+  if (navigator.clipboard && window.isSecureContext) {
+    return navigator.clipboard.writeText(text);
+  }
+  const scratch = document.createElement("textarea");
+  scratch.value = text;
+  scratch.setAttribute("readonly", "");
+  scratch.style.position = "fixed";
+  scratch.style.left = "-9999px";
+  document.body.append(scratch);
+  scratch.select();
+  try {
+    const succeeded = document.execCommand("copy");
+    if (!succeeded) {
+      throw new Error("execCommand copy failed");
+    }
+  } finally {
+    scratch.remove();
+  }
+  return Promise.resolve();
+}
+
+function showCopyState(message) {
+  copyButton.textContent = message;
   copyButton.classList.add("copied");
   setTimeout(() => {
     copyButton.textContent = "Copy";
     copyButton.classList.remove("copied");
   }, 1500);
+}
+
+async function copyCorrectedText() {
+  try {
+    await copyTextToClipboard(correctedText.textContent);
+    showCopyState("Copied!");
+  } catch (err) {
+    showCopyState("Copy failed");
+  }
 }
 
 fillLanguageDropdowns();

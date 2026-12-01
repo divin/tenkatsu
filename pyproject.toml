@@ -1,6 +1,6 @@
 [project]
 name = "tenkatsu"
-version = "0.2.1"
+version = "0.2.2"
 description = "Multilanguage proofreading tool with a local LLM behind FastAPI and Pydantic AI"
 readme = "README.md"
 authors = [
