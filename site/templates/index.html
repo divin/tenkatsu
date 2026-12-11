@@ -1,51 +1,31 @@
-<!DOCTYPE html>
-<html lang="en" data-theme="paper">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>{{ config.title }} — multilanguage proofreading</title>
-  <link rel="icon" href="{{ get_url(path='favicon.svg') }}">
-  <script>
-    // Pre-paint theme restore: apply the stored kohaku theme before the
-    // stylesheet renders so a reload never flashes the default.
-    try {
-      const stored = localStorage.getItem("kohaku-theme");
-      if (stored) document.documentElement.dataset.theme = stored;
-    } catch {}
-  </script>
-  <link rel="stylesheet" href="/main.css">
-</head>
-<body>
-  <header>
-    <div class="header-row">
-      <div>
-        <h1>Tenkatsu <span class="kanji">添削</span></h1>
-        <p class="tagline">Multilanguage proofreading with explanations — powered by your own local LLM.</p>
-      </div>
-      <label class="theme-field">
-        Theme
-        <select data-set-theme aria-label="Theme">
-          <option value="paper">Paper</option>
-          <option value="dusk">Dusk</option>
-          <option value="coal">Coal</option>
-        </select>
-      </label>
-    </div>
+{% extends "base.html" %}
+
+{% block title %}{{ config.title }} — multilanguage proofreading{% endblock title %}
+
+{% block head_extra %}
+  <link rel="stylesheet" href="{{ get_url(path='main.css') }}">
+  <script defer src="{{ get_url(path='js/app.js') }}"></script>
+{% endblock head_extra %}
+
+{% block content %}
+  <header class="page-header">
+    <h1>Tenkatsu <span class="kanji">添削</span></h1>
+    <p class="subtitle">Multilanguage proofreading with explanations — powered by your own local LLM.</p>
   </header>
 
-  <main class="panes">
+  <div class="panes">
     <section class="pane" id="input-pane">
       <h2>Your text</h2>
       <div class="controls">
         <label>
           Language
-          <select id="language" aria-label="Language of the text">
+          <select id="language" class="select" aria-label="Language of the text">
             <option value="auto" selected>Auto-detect</option>
           </select>
         </label>
         <label>
           Register
-          <select id="register" aria-label="Speech register">
+          <select id="register" class="select" aria-label="Speech register">
             <option value="auto" selected>Keep as written</option>
             <option value="informal">Informal</option>
             <option value="neutral">Neutral</option>
@@ -54,36 +34,28 @@
         </label>
         <label>
           Explanations in
-          <select id="explanation-language" aria-label="Explanation language">
+          <select id="explanation-language" class="select" aria-label="Explanation language">
             <option value="auto" selected>Same as text</option>
           </select>
         </label>
       </div>
-      <textarea id="input-text" placeholder="Paste or type the text to proofread…" maxlength="{{ config.extra.max_input_chars }}" autofocus></textarea>
+      <textarea id="input-text" class="textarea" placeholder="Paste or type the text to proofread…" maxlength="{{ config.extra.max_input_chars }}" autofocus></textarea>
       <div class="input-footer">
-        <span id="char-counter">0 / {{ config.extra.max_input_chars }}</span>
-        <button id="proofread-button" type="button">Proofread</button>
+        <span id="char-counter" class="muted">0 / {{ config.extra.max_input_chars }}</span>
+        <button id="proofread-button" class="button button--primary" type="button">Proofread</button>
       </div>
-      <p id="error-message" class="error" hidden></p>
+      <p id="error-message" class="state state--error" hidden></p>
     </section>
 
     <section class="pane" id="result-pane">
       <h2>Corrected text</h2>
       <div id="corrected-box" class="corrected-box">
         <p id="corrected-text" class="corrected-text">The corrected text will appear here.</p>
-        <button id="copy-button" type="button" disabled>Copy</button>
+        <button id="copy-button" class="button" type="button" disabled>Copy</button>
       </div>
-      <h2>Corrections <span id="correction-count" class="count-badge" hidden></span></h2>
+      <h2>Corrections <span id="correction-count" class="badge" hidden></span></h2>
       <ol id="corrections-list" class="corrections-list"></ol>
       <p id="no-corrections" class="muted" hidden>No corrections — the text looks good.</p>
     </section>
-  </main>
-
-  <footer>
-    <p>Stateless and LAN-only: your text goes to your configured LLM and nowhere else.</p>
-  </footer>
-
-  <script src="{{ get_url(path='js/theme-switch.js', cachebust=true) }}"></script>
-  <script src="{{ get_url(path='js/app.js', cachebust=true) }}"></script>
-</body>
-</html>
+  </div>
+{% endblock content %}

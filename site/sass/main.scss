@@ -1,13 +1,12 @@
-// Tenkatsu styles on the kohaku design system (vendored submodule).
-// Kohaku supplies the themes (tenkatsu defaults to paper via
-// html[data-theme="paper"] in the template) and the shared non-color tokens.
-// Only the token layer is shared; tenkatsu keeps its own base and component styles.
-
-@use "kohaku/sass/tokens";
+// Tenkatsu styles, on the kohaku design system (Zola theme).
+// Tokens, reset, base typography, page skeleton, and canonical components
+// (buttons, form controls, badge, states, site chrome) arrive via
+// /kohaku/kohaku.css; this file holds tenkatsu-specific rules only,
+// referencing the runtime tokens (var(--…)) — no Sass-side imports of kohaku.
 
 :root {
-    // Alias for tenkatsu historical panel token.
-    --panel: var(--surface);
+    // Tenkatsu is an editorial tool: body text stays serif on every theme.
+    --font-body: var(--font-serif);
 
     // Mark highlight for changed text. Paper keeps the original warm yellow;
     // the dark themes derive a quieter wash from the ember accent (the
@@ -48,259 +47,143 @@ html[data-theme="coal"] {
     --badge-style-text: var(--ink);
 }
 
-
-* { box-sizing: border-box; }
-
-body {
-  margin: 0;
-  font-family: "Georgia", "Hiragino Mincho ProN", "Yu Mincho", serif;
-  background: var(--bg);
-  color: var(--ink);
-  min-height: 100vh;
-  display: flex;
-  flex-direction: column;
-}
-
-header {
-  padding: 1.2rem 2rem 0.6rem;
-}
-
-// Theme switcher (kohaku theme-switch.js).
-.header-row {
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: var(--space-4);
-}
-
-.theme-field {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-1);
-  flex-shrink: 0;
-  font-size: 0.8rem;
-  color: var(--muted);
-}
-
-h1 {
-  margin: 0;
-  font-size: 1.7rem;
-  letter-spacing: 0.02em;
-}
-
+// The kanji in the page title keeps the ember accent.
 .kanji {
-  color: var(--accent);
-  font-weight: normal;
+    color: var(--accent);
+    font-weight: normal;
 }
 
-.tagline {
-  margin: 0.3rem 0 0;
-  color: var(--muted);
-  font-size: 0.95rem;
-}
-
+// Two-pane editor layout.
 .panes {
-  flex: 1;
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 1.2rem;
-  padding: 1rem 2rem 2rem;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-5);
 }
 
 @media (max-width: 900px) {
-  .panes { grid-template-columns: 1fr; }
+    .panes {
+        grid-template-columns: 1fr;
+    }
 }
 
 .pane {
-  background: var(--panel);
-  border: 1px solid var(--border);
-  border-radius: 10px;
-  padding: 1.1rem 1.3rem;
-  display: flex;
-  flex-direction: column;
-  gap: 0.8rem;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: var(--space-5);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
 }
 
 .pane h2 {
-  margin: 0;
-  font-size: 1.05rem;
-  color: var(--accent);
+    margin: 0;
+    font-size: var(--text-md);
+    color: var(--accent);
 }
 
+// Option row above the input textarea.
 .controls {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.8rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
 }
 
 .controls label {
-  display: flex;
-  flex-direction: column;
-  gap: 0.25rem;
-  font-size: 0.8rem;
-  color: var(--muted);
-  flex: 1;
-  min-width: 8rem;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-1);
+    font-size: var(--text-sm);
+    color: var(--muted);
+    flex: 1;
+    min-width: 8rem;
 }
 
-select {
-  font: inherit;
-  // Extra right padding leaves room for the custom chevron below.
-  padding: 0.35rem 2rem 0.35rem 0.5rem;
-  border: 1px solid var(--border);
-  border-radius: 6px;
-  color: var(--ink);
-
-  // Drop the native arrow (the browser pins it flush against the right
-  // edge, ignoring padding) and draw a chevron with a fixed inset instead.
-  // The chevron is an SVG data URI because background images cannot use
-  // CSS variables, so each theme gets its own stroke color matching
-  // that theme's --muted token.
-  appearance: none;
-  background: var(--bg)
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%236f6a63' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")
-    no-repeat right 0.65rem center;
-}
-
-html[data-theme="dusk"] select {
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%23a29890' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
-}
-
-html[data-theme="coal"] select {
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%239c9593' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
-}
-
-textarea {
-  font: inherit;
-  flex: 1;
-  min-height: 16rem;
-  resize: vertical;
-  padding: 0.8rem;
-  border: 1px solid var(--border);
-  border-radius: 8px;
-  background: var(--bg);
-  color: var(--ink);
-  line-height: 1.5;
-}
-
-textarea:focus, select:focus {
-  outline: 2px solid var(--accent-soft);
-  border-color: var(--accent);
+// The input textarea fills the pane's remaining height.
+#input-text {
+    flex: 1;
+    min-height: 16rem;
 }
 
 .input-footer {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
 }
 
-#char-counter {
-  color: var(--muted);
-  font-size: 0.85rem;
-}
-
-button {
-  font: inherit;
-  padding: 0.5rem 1.2rem;
-  border: none;
-  border-radius: 6px;
-  background: var(--accent);
-  color: var(--accent-contrast);
-  cursor: pointer;
-}
-
-button:disabled {
-  background: var(--border);
-  cursor: default;
-}
-
-#proofread-button[aria-busy="true"] {
-  opacity: 0.6;
-}
-
+// Corrected text box with a corner copy button.
 .corrected-box {
-  position: relative;
-  border: 1px solid var(--border);
-  border-radius: 8px;
-  background: var(--bg);
-  padding: 0.8rem;
-  min-height: 8rem;
+    position: relative;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    background: var(--bg);
+    padding: var(--space-3);
+    min-height: 8rem;
 }
 
 .corrected-text {
-  margin: 0;
-  white-space: pre-wrap;
-  line-height: 1.55;
-  /* Keep clear of the absolutely positioned copy button in the corner. */
-  padding-right: 4.5rem;
+    margin: 0;
+    white-space: pre-wrap;
+    line-height: 1.55;
+    // Keep clear of the absolutely positioned copy button in the corner.
+    padding-right: 4.5rem;
 }
 
 .corrected-text mark {
-  background: var(--mark);
-  color: inherit; // browsers force black on <mark>; keep the normal ink color
-  padding: 0 1px;
-  border-radius: 3px;
+    background: var(--mark);
+    color: inherit; // browsers force black on <mark>; keep the normal ink color
+    padding: 0 1px;
+    border-radius: var(--radius-sm);
 }
 
 #copy-button {
-  position: absolute;
-  top: 0.5rem;
-  right: 0.5rem;
-  font-size: 0.8rem;
-  padding: 0.25rem 0.7rem;
-  background: var(--accent-soft);
-  color: var(--accent);
+    position: absolute;
+    top: var(--space-2);
+    right: var(--space-2);
+    font-size: var(--text-sm);
+    padding: var(--space-1) var(--space-3);
+    background: var(--accent-soft);
+    color: var(--accent);
+
+    &.copied {
+        background: var(--ok);
+        color: var(--accent-contrast);
+    }
 }
 
-#copy-button.copied {
-  background: var(--ok);
-  color: var(--accent-contrast);
-}
-
+// Correction list: badge + snippet + explanation per item.
 .corrections-list {
-  margin: 0;
-  padding-left: 1.4rem;
-  display: flex;
-  flex-direction: column;
-  gap: 0.6rem;
+    margin: 0;
+    padding-left: 1.4rem;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
 }
 
 .corrections-list li {
-  line-height: 1.5;
+    line-height: 1.5;
 }
 
 .correction-snippet {
-  font-family: "Menlo", "Hiragino Sans", monospace;
-  font-size: 0.88em;
-  background: var(--bg);
-  border: 1px solid var(--border);
-  border-radius: 4px;
-  padding: 0 0.3rem;
-  // The original (wrong) text stays muted; only the corrected text
-  // (.correction-snippet.changed) carries the ember accent.
-  color: var(--muted);
+    font-family: "Menlo", "Hiragino Sans", monospace;
+    font-size: 0.88em;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 0 0.3rem;
+    // The original (wrong) text stays muted; only the corrected text
+    // (.correction-snippet.changed) carries the ember accent.
+    color: var(--muted);
 }
 
 .correction-snippet.changed {
-  color: var(--accent);
-  text-decoration: underline;
+    color: var(--accent);
+    text-decoration: underline;
 }
 
-.badge {
-  display: inline-block;
-  font-size: 0.72rem;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
-  border-radius: 4px;
-  padding: 0.1rem 0.45rem;
-  margin-right: 0.4rem;
-  background: var(--accent-soft);
-  color: var(--accent);
-}
-
-// Category badge hues. Background and text are mixed over the theme's
-// surface and ink, so the chips follow the active theme instead of staying
-// paper-pastel on dark themes.
+// Category badge hues on the canonical .badge pill. Background and text are
+// mixed over the theme's surface and ink, so the chips follow the active
+// theme instead of staying paper-pastel on dark themes.
 .badge.register { background: var(--badge-register-bg); color: var(--badge-register-text); }
 .badge.grammar { background: var(--badge-grammar-bg); color: var(--badge-grammar-text); }
 .badge.spelling { background: var(--badge-spelling-bg); color: var(--badge-spelling-text); }
@@ -308,30 +191,6 @@ button:disabled {
 .badge.style { background: var(--badge-style-bg); color: var(--badge-style-text); }
 
 .explanation {
-  color: var(--muted);
-  font-size: 0.92rem;
-}
-
-.muted {
-  color: var(--muted);
-}
-
-.error {
-  color: var(--error);
-  margin: 0;
-}
-
-.count-badge {
-  background: var(--accent);
-  color: var(--accent-contrast);
-  border-radius: 999px;
-  font-size: 0.75rem;
-  padding: 0.1rem 0.55rem;
-  vertical-align: middle;
-}
-
-footer {
-  padding: 0 2rem 1.2rem;
-  color: var(--muted);
-  font-size: 0.8rem;
+    color: var(--muted);
+    font-size: 0.92rem;
 }
