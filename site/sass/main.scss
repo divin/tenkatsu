@@ -194,3 +194,9 @@ html[data-theme="coal"] {
     color: var(--muted);
     font-size: 0.92rem;
 }
+
+// Two-pane editor: the canonical 60rem measure is too narrow for the
+// side-by-side layout — widen the content area.
+main {
+    max-width: 80rem;
+}
