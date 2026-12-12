@@ -14,5 +14,5 @@ render_emoji = false
 max_input_chars = 2000
 kohaku_default_theme = "paper"
 kohaku_kanji = "添削"
-kohaku_tagline = "Multilanguage proofreading with explanations, powered by your own local LLM."
+kohaku_tagline = "Multilanguage proofreading, powered by your own LLM."
 kohaku_footer_text = "Stateless and LAN-only: your text goes to your configured LLM and nowhere else."
