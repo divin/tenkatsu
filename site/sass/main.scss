@@ -200,3 +200,17 @@ html[data-theme="coal"] {
 main {
     max-width: 80rem;
 }
+
+// Height: on wide screens main stretches between header and footer and
+// the panes grow with it, so the textarea gets the full leftover height
+// (mobile keeps the natural stacked height).
+@media (min-width: 901px) {
+    main {
+        display: flex;
+        flex-direction: column;
+    }
+
+    .panes {
+        flex: 1;
+    }
+}
